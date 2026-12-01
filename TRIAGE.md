@@ -17,7 +17,7 @@ it belongs to. The bands below order GB2's work only.
 |---|---|---|
 | **GB2** | a wrong answer, given silently (mass, WURCS, a name); lost work (a file that will not reopen, our own output we cannot read back); a crash or a freeze; a security problem | `bug` (and `dependencies` for #175) |
 | **GB2, up to refusing it** | input GB2 does not support. It is refused with the reason, never misread. Being able to read it is an extension | `bug` while it is misread |
-| **GB2: an SNFG rule** | a drawing or naming point that SNFG has an explicit rule for. Checked against the SNFG notes before deciding (2026-11-10: #263, #293, #182) | `bug` |
+| **GB2: an SNFG rule** | a drawing or naming point that SNFG has an explicit rule for, and that the renderer can already draw. Checked against the SNFG notes before deciding (2026-11-10: #182). One that needs the renderer to draw something it cannot - letters inside a coloured symbol - is GB3 (2026-12-01: #263, #293) | `bug` |
 | **GB3** | a new operation, display mode or model extension, or a usability improvement | `GB3` |
 
 **Work already started stays in GB2 until its natural break.** That break is the scope of its PR as
@@ -76,6 +76,16 @@ Each is the maintainer's (I. Yamada), recorded where it was made.
     (PR #405).
   - **#402**: dRib's IUPAC name is 2-deoxy (PR #403). **#401**, which residue 4dPenN is, waits on a
     chemistry decision.
+- **2026-12-01: #263, #293 and #401 are GB3**, each with a comment on why.
+  - **#263 and #293:** what is left of them needs the renderer to write letters inside a coloured
+    symbol (`en`, `on`), and #263's double bond and acid first need a decision on the hydroxyls a
+    derivatization still reaches. Neither draws anything wrong; #263's reporter called the drawing
+    discouraged by SNFG rather than an error. This reverses what was said on both on 2026-11-10.
+  - **#401:** 4dPenN gives no wrong answer - it is not offered, and writing it is refused with a
+    reason. Which residue it is belongs with the dictionary work in GB3.
+- **2026-12-01: #91 is closed** as fixed in v1.27.0, after the maintainer looked at the menu on
+  macOS with 1.41.0. The margin left of the items is the empty placeholder icon every "Add
+  structure" item carries, the same for each; narrowing it would be cosmetic, and GB3's.
 
 ### Where every open issue stands, 2026-12-01
 
@@ -87,35 +97,30 @@ checking that every PR was merged into `develop` and is contained in `v1.41.0`. 
 v1.41.0 before closing: of its 23 heptose and octose rows, 20 are written as their names say,
 gro-D-manHep, araOct and manOct are written but not offered, and the L-gro-D-glcOct row is gone (#349).
 
-35 issues are open.
+35 issues were open then. **34 on 2026-12-01, later:** #91 closed, and #263, #293 and #401 moved to
+GB3 (see the decisions above).
 
-**GB2 (6).**
+**GB2 (3).**
 
 | Issue | Where it stands |
 |---|---|
-| #263 | in part: the deoxy is in 1.41.0 (#284). The double bond and the acid in an Assigned residue's footnote (SNFG note 11) and `en` inside a symbol (note 4) have not been re-checked since #316. Waits on the maintainer: close it, or finish it |
-| #293 | SNFG note 4, a lactonised sialic acid as its sialic acid marked "on". Waits on the maintainer: GB2 or GB3 |
 | #346 | 1.41.0 reads G19350QA in 11.5 s rather than 18.7 s (#360), still 1.6 times v1.40.0's 7.0 s. What is left is WURCSFramework's validator (`WURCSGraphNormalizer.checkAllRoot`) |
-| #91 | the Add Structure menu misaligned (P3). A fix went into v1.27.0; waits on the maintainer looking at the menu in the application |
 | #175 | jdom (Dependabot #8). GB2's own path is guarded since 2026-08; the rest is glycoinfo/MolecularFramework#4 and glycoinfo/ResourcesDB#1 |
 | #334 | waits on glycoinfo/wurcsframework!15 |
 
-**Waiting on a chemistry decision (1).** #401: which residue 4dPenN is, 2-amino or Ara4N.
-
 **For the record (1).** #226, GlycoWorkbench's fork.
 
-**GB3 (27).** #6, #7, #16, #20, #41, #58, #93, #95, #100, #109, #177, #181, #184, #190, #200, #229, #232,
-#233, #234, #243, #244, #245, #298, #315, #327, #352, #397.
+**GB3 (30).** #6, #7, #16, #20, #41, #58, #93, #95, #100, #109, #177, #181, #184, #190, #200, #229, #232,
+#233, #234, #243, #244, #245, #263, #293, #298, #315, #327, #352, #397, #401.
 
 ### The order to take them in, 2026-12-01
 
-1. **Finish the release.** `mvn deploy` of 1.41.0 (the maintainer's; MavenRepository still ends at
-   1.40.0), and the Windows `.msix` to Partner Center.
-2. **glycanbuilder2web:** raise `glycanbuilder2.version` to 1.41.0 once it is deployed, then finish
-   !133, !134, !135 and !139.
-3. **The decisions:** #91 (look at the menu), #263 and #293, #401.
-4. **#346** if WURCSFramework's validator can be made faster, or run less; **#175** when
+Done on 2026-12-01: 1.41.0 deployed to Maven and its `.msix` submitted; glycanbuilder2web raised
+to it and released as 1.15.0 and 1.15.1, with !133, !134, !135 and !139; the decisions above.
+
+1. **#346** if WURCSFramework's validator can be made faster, or run less; **#175** when
    MolecularFramework and resourcesdb move to jdom2; **#334** when wurcsframework!15 is released.
+2. Nothing else in GB2 is waiting. New reports are placed by "How an issue is placed" below.
 
 ---
 
