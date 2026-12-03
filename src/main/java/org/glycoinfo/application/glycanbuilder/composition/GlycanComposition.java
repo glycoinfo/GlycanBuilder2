@@ -77,7 +77,7 @@ public final class GlycanComposition {
 	/**
 	 * @param composition The structure to read.
 	 * @param substituents Where to count the substituents a composition counts on its own - sulfate,
-	 *            phosphate, O-acetyl (#220); null to refuse them, as {@link #count(Glycan)} does.
+	 *            phosphate, O-acetyl (#220), methyl-phosphate (#412); null to refuse them, as {@link #count(Glycan)} does.
 	 * @return Returns how many of each residue it holds.
 	 * @throws CannotBeWrittenException If it holds a residue a composition cannot be written in.
 	 */
