@@ -52,12 +52,12 @@ public class EveryCompositionTheDialogOffersWritesTest {
 	 * <p>Held here so the list is a statement rather than an absence. Decided in #220: {@code dHexA},
 	 * whose composition form GlyTouCan and WURCS's own mass calculation disagree on; the two lactonised
 	 * sialic acids, which glycompconverter leaves out; pyruvate and phosphocholine, which it does not
-	 * count; the user-defined residues; and the two placeholders. Sulfate, phosphate and O-acetyl are
-	 * here because a count of one of them alone has no monosaccharide to sit on - with one, they write.
+	 * count; the user-defined residues; and the two placeholders. Sulfate, phosphate, methyl-phosphate
+	 * and O-acetyl are here because a count of one of them alone has no monosaccharide to sit on - with one, they write.
 	 */
 	private static final List<String> KNOWN_NOT_TO = Arrays.asList(
 			"DHEXA", "NEU5ACLAC", "NEU5GCLAC",
-			"OR1", "OR2", "OR3", "S", "P", "AC", "PYR", "PC", "KETOSE", "UNKNOWN");
+			"OR1", "OR2", "OR3", "S", "P", "PME", "AC", "PYR", "PC", "KETOSE", "UNKNOWN");
 
 	@BeforeClass
 	public static void loadDictionaries() {

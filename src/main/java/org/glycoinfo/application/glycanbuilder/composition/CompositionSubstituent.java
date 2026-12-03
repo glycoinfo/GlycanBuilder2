@@ -24,7 +24,7 @@ import org.eurocarbdb.MolecularFramework.sugar.UnderdeterminedSubTree;
 
 /**
  * A substituent a composition can count on its own: "two sulfates", on residues and at positions it
- * does not say (#220).
+ * does not say (#220; methyl-phosphate, #412).
  *
  * <p>These are the substituents
  * <a href="https://gitlab.com/glycoinfo/glycompconverter">glycompconverter</a> counts, each on an
@@ -43,6 +43,12 @@ public enum CompositionSubstituent {
 	/** Phosphate. */
 	P("P", SubstituentType.PHOSPHATE),
 
+	/**
+	 * Methyl-phosphate, which glycompconverter counts from 1.1.1 and MolecularFramework names from
+	 * 1.0.1: a phosphate with one hydroxyl methylated, on an oxygen as a phosphate is.
+	 */
+	PME("PMe", SubstituentType.METHYLPHOSPHATE),
+
 	/** O-acetyl. */
 	AC("Ac", SubstituentType.ACETYL);
 
@@ -60,7 +66,7 @@ public enum CompositionSubstituent {
 	}
 
 	/**
-	 * @param name A residue type name, matched exactly: "S", "P" and "Ac" are short enough that
+	 * @param name A residue type name, matched exactly: "S", "P", "PMe" and "Ac" are short enough that
 	 *            matching without regard to case would take names that mean something else.
 	 * @return Returns the substituent of that name, or null when a composition cannot count it.
 	 */
