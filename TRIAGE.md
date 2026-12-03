@@ -92,6 +92,12 @@ Each is the maintainer's (I. Yamada), recorded where it was made.
   macOS with 1.41.0. The margin left of the items is the empty placeholder icon every "Add
   structure" item carries, the same for each; narrowing it would be cosmetic, and GB3's.
 
+- **2026-12-03: methyl-phosphate (PMe) in a composition is GB2's, as #412,** not left with the rest of
+  #100 in GB3: glycompconverter 1.1.1 counts it, and the libraries underneath were released with it.
+  The composition dialog offers sulfate, phosphate, PMe and O-acetyl (PRs #413, #414). GlycoCT
+  needed a ResourcesDB template, which this project wrote (glycoinfo/ResourcesDB#2, 1.0.1), and
+  MolecularFramework 1.0.1 (PR #411). The version is **1.42.0**, minor for the new public API.
+
 ### Where every open issue stands, 2026-12-01
 
 **1.41.0 is released** (PR #407 into master as b5e713e and tagged 2026-11-28; the release built 2026-12-01, once Apple's agreement for notarizing was accepted). The
@@ -103,7 +109,8 @@ v1.41.0 before closing: of its 23 heptose and octose rows, 20 are written as the
 gro-D-manHep, araOct and manOct are written but not offered, and the L-gro-D-glcOct row is gone (#349).
 
 35 issues were open then. **34 on 2026-12-01, later:** #91 closed, and #263, #293 and #401 moved to
-GB3 (see the decisions above).
+GB3 (see the decisions above). **35 on 2026-12-03:** #412 was opened and fixed on `develop` for 1.42.0
+(PRs #411, #413, #414); it is to be closed with that release.
 
 **GB2 (3)**, each labelled with the project it waits on (`external::`).
 

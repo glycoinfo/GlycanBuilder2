@@ -1,4 +1,28 @@
 ## Change log
+### 1.42.0  (20261203)
+Methyl-phosphate (PMe) is carried through GlycoCT and counted in a composition, now that the libraries
+underneath know it: MolecularFramework 1.0.1, glycanformatconverter 2.10.6, ResourcesDB 1.0.1 and
+GlycanCompositionConverter 1.1.1. **Minor rather than patch**: there is new public API
+(`CompositionOptions.PME`, `CompositionSubstituent.PME`), and the composition dialog offers counts it did
+not. The maintainer decided on 2026-12-03 to take PMe in a composition here rather than with the rest of
+#100 in GB3.
+* **GlycoCT**
+  * A PMe is written to GlycoCT as `methyl-phosphate`, and read back from it as PMe (#411). The export
+    came back empty, and GlycoCT naming one could not be read: MolecularFramework had no such
+    substituent, and ResourcesDB no template to translate it through (glycoinfo/ResourcesDB#2)
+* **Compositions**
+  * A composition counts PMe on its own, as it counts sulfate, phosphate and O-acetyl: on any of its
+    monosaccharides, at a position not known. It is written exactly as GlycanCompositionConverter 1.1.1
+    writes it - `Hex:1|PMe:1` is `[axxxxh-1x_1-5_?*OPOC/3O/3=O]` - weighs what WURCSFramework says, and
+    reads back (#412, #413)
+  * The composition dialog offers sulfate, phosphate, methyl-phosphate and O-acetyl again, below the
+    monosaccharides, under "Substituents (on any monosaccharide, at a position not known)"; their fields
+    had been commented out, so none of them could be counted from it. Pyruvate and phosphocholine, which
+    cannot be written, stay out (#412, #414)
+* **Dependencies**
+  * MolecularFramework 1.0.0 → 1.0.1, ResourcesDB 1.0.0 → 1.0.1, glycanformatconverter 2.10.5 → 2.10.6.
+    Each only adds methyl-phosphate; nothing else they read or write changes
+
 ### 1.41.0  (20261129)
 Every bug reported since 1.40.0 that could be fixed without a decision of the maintainer's, and the ones whose
 decision has been made - more than 80 pull requests. **Minor rather than patch**: structures GlycanBuilder2 used to read or
