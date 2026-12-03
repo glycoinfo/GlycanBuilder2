@@ -63,6 +63,26 @@ public class CompositionWritesWhatGlyTouCanHoldsTest {
 		assertWrites("WURCS=2.0/1,1,0/[axxxxh-1x_1-5_?*OCC/3=O]/1/", counts("HEX", 1, "AC", 1));
 	}
 
+	/**
+	 * Methyl-phosphate too, as glycompconverter 1.1.1 writes it: "Hex:1|PMe:1", "HexNAc:2|Hex:2|PMe:1"
+	 * and "Hex:2|PMe:2" give these three.
+	 */
+	@Test
+	public void methylPhosphateIsCountedTheSameWay() throws Exception {
+		assertWrites("WURCS=2.0/1,1,0/[axxxxh-1x_1-5_?*OPOC/3O/3=O]/1/", counts("HEX", 1, "PME", 1));
+		assertWrites("WURCS=2.0/2,4,4/[axxxxh-1x_1-5_2*NCC/3=O][axxxxh-1x_1-5]/1-1-2-2/"
+				+ "a?|b?|c?|d?}*OPOC/3O/3=O_a?|b?|c?|d?}-{a?|b?|c?|d?_a?|b?|c?|d?}-{a?|b?|c?|d?_a?|b?|c?|d?}-{a?|b?|c?|d?",
+				counts("HEXNAC", 2, "HEX", 2, "PME", 1));
+		assertWrites("WURCS=2.0/1,2,3/[axxxxh-1x_1-5]/1-1/a?|b?}*OPOC/3O/3=O_a?|b?}*OPOC/3O/3=O_a?|b?}-{a?|b?",
+				counts("HEX", 2, "PME", 2));
+	}
+
+	/** A methyl-phosphate alone has nothing to sit on either. */
+	@Test
+	public void aMethylPhosphateAloneIsRefused() throws Exception {
+		assertRefused(counts("PME", 1), "no monosaccharide to sit on");
+	}
+
 	/** The methyl hexose has its methyl on oxygen 4, and the 4-deoxy pentose is a pyranose. */
 	@Test
 	public void theMethylHexoseAndTheDeoxyPentose() throws Exception {

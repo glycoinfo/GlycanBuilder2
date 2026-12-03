@@ -125,6 +125,9 @@ public class CompositionOptions {
     /** Number of phosphates */
     public int P=0;
 
+    /** Number of methyl-phosphates */
+    public int PME=0;
+
     /** Number of acetyl groups */
     public int AC=0;
 
@@ -176,6 +179,7 @@ public class CompositionOptions {
 
     config.put("CompositionOptions","s",S);    
     config.put("CompositionOptions","p",P);    
+    config.put("CompositionOptions","pme",PME);
     config.put("CompositionOptions","ac",AC);    
     config.put("CompositionOptions","pyr",PYR);    
     config.put("CompositionOptions","pc",PC);  
@@ -219,6 +223,7 @@ public class CompositionOptions {
 
     S = config.get("CompositionOptions","s",S);    
     P = config.get("CompositionOptions","p",P);    
+    PME = config.get("CompositionOptions","pme",PME);
     AC = config.get("CompositionOptions","ac",AC);    
     PYR = config.get("CompositionOptions","pyr",PYR);    
     PC = config.get("CompositionOptions","pc",PC);    
@@ -238,7 +243,7 @@ public class CompositionOptions {
     public static final java.util.List<String> MEMBER_ORDER = java.util.Collections.unmodifiableList(java.util.Arrays.asList(
             "Pen", "Hex", "Hep", "HexN", "HexNAc", "4dPen", "dHex", "ddHex", "MeH",
             "HexA", "dHexA", "NeuGc", "NeuAc", "NeuGcLac", "NeuAcLac", "Kdo", "Kdn", "Mur",
-            "S", "P", "Ac", "Pyr", "PC", "Ketose", "Unknown"));
+            "S", "P", "PMe", "Ac", "Pyr", "PC", "Ketose", "Unknown"));
 
     /**
      * Orders the members of a composition for drawing: those this dialog adds in its order, and any
@@ -294,6 +299,7 @@ public class CompositionOptions {
 
     for( int i=0; i<S; i++ ) ret.addAntenna(ResidueDictionary.newResidue("S"));
     for( int i=0; i<P; i++ ) ret.addAntenna(ResidueDictionary.newResidue("P"));
+    for( int i=0; i<PME; i++ ) ret.addAntenna(ResidueDictionary.newResidue("PMe"));
     for( int i=0; i<AC; i++ ) ret.addAntenna(ResidueDictionary.newResidue("Ac"));
     for( int i=0; i<PYR; i++ ) ret.addAntenna(ResidueDictionary.newResidue("Pyr"));
     for( int i=0; i<PC; i++ ) ret.addAntenna(ResidueDictionary.newResidue("PC"));
