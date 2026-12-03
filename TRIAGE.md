@@ -20,6 +20,11 @@ it belongs to. The bands below order GB2's work only.
 | **GB2: an SNFG rule** | a drawing or naming point that SNFG has an explicit rule for, and that the renderer can already draw. Checked against the SNFG notes before deciding (2026-11-10: #182). One that needs the renderer to draw something it cannot - letters inside a coloured symbol - is GB3 (2026-12-01: #263, #293) | `bug` |
 | **GB3** | a new operation, display mode or model extension, or a usability improvement | `GB3` |
 
+**Another project's part is labelled too** *(2026-12-01)*. An issue that waits on, or concerns, another
+project also carries `external::` and that project's name: `external::WURCSFramework` (#346, #334),
+`external::MolecularFramework` and `external::ResourcesDB` (#175), `external::GlycoWorkbench`
+(#226). It adds to `bug` or `GB3`, and replaces neither. It says why the issue is still open.
+
 **Work already started stays in GB2 until its natural break.** That break is the scope of its PR as
 it stands. Anything beyond that goes to GB3. *(The maintainer, 2026-11-10.)* For the PRs open that
 day, all three merged on 2026-11-11:
@@ -100,7 +105,7 @@ gro-D-manHep, araOct and manOct are written but not offered, and the L-gro-D-glc
 35 issues were open then. **34 on 2026-12-01, later:** #91 closed, and #263, #293 and #401 moved to
 GB3 (see the decisions above).
 
-**GB2 (3).**
+**GB2 (3)**, each labelled with the project it waits on (`external::`).
 
 | Issue | Where it stands |
 |---|---|
