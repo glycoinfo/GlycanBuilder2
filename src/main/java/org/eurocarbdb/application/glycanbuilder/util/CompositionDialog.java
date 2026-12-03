@@ -68,6 +68,10 @@ public class CompositionDialog extends EscapeDialog implements ActionListener, C
 	 * columns, and hiding a count left the columns out of step, a count with nothing beside it. The
 	 * counts left out are kept at nought, so one left in the settings by an earlier version is not
 	 * added unseen.
+	 *
+	 * <p>Below them, the substituents a composition counts on its own (#220, #412): sulfate,
+	 * phosphate, methyl-phosphate and O-acetyl, each on any of its monosaccharides at a position not
+	 * known. Pyruvate and phosphocholine, which cannot be written, stay out.
 	 */
 	private void layOutWhatCanBeWritten() {
 		JComponent[][] left = { { jLabel4, jLabel8, field_pen }, { jLabel9, jLabel10, field_hex },
@@ -97,8 +101,33 @@ public class CompositionDialog extends EscapeDialog implements ActionListener, C
 			}
 		}
 
+		int below = Math.max(left.length, right.length);
 		c.gridx = 0;
-		c.gridy = Math.max(left.length, right.length);
+		c.gridy = below;
+		c.gridwidth = 6;
+		c.insets = new java.awt.Insets(10, 10, 3, 4);
+		JLabel substituents = new JLabel("Substituents (on any monosaccharide, at a position not known)");
+		pane.add(substituents, c);
+		c.gridwidth = 1;
+		c.insets = new java.awt.Insets(3, 10, 3, 4);
+		JComponent[][][] substituentColumns = {
+				{ { new JLabel("Sulfate"), new JLabel("S"), field_s },
+						{ new JLabel("Methyl-phosphate"), new JLabel("PMe"), field_pme } },
+				{ { new JLabel("Phosphate"), new JLabel("P"), field_p },
+						{ new JLabel("O-Acetyl"), new JLabel("Ac"), field_ac } } };
+		for (int column = 0; column < 2; column++) {
+			for (int row = 0; row < substituentColumns[column].length; row++) {
+				for (int part = 0; part < 3; part++) {
+					c.gridx = column * 3 + part;
+					c.gridy = below + 1 + row;
+					c.weightx = (part == 0) ? 1 : 0;
+					pane.add(substituentColumns[column][row][part], c);
+				}
+			}
+		}
+
+		c.gridx = 0;
+		c.gridy = below + 1 + 2;
 		c.gridwidth = 6;
 		c.weightx = 1;
 		c.fill = java.awt.GridBagConstraints.HORIZONTAL;
@@ -149,6 +178,10 @@ public class CompositionDialog extends EscapeDialog implements ActionListener, C
 		tp.addComponent(field_kdo);
 		tp.addComponent(field_kdn);
 		tp.addComponent(field_mur);
+		tp.addComponent(field_s);
+		tp.addComponent(field_p);
+		tp.addComponent(field_pme);
+		tp.addComponent(field_ac);
 
 		/*tp.addComponent(field_s);
     tp.addComponent(field_p);
@@ -194,6 +227,10 @@ public class CompositionDialog extends EscapeDialog implements ActionListener, C
 		field_kdo.setModel(new SpinnerNumberModel(theOptions.KDO,0,99,1));
 		field_kdn.setModel(new SpinnerNumberModel(theOptions.KDN,0,99,1));
 		field_mur.setModel(new SpinnerNumberModel(theOptions.MUR,0,99,1));
+		field_s.setModel(new SpinnerNumberModel(theOptions.S,0,99,1));
+		field_p.setModel(new SpinnerNumberModel(theOptions.P,0,99,1));
+		field_pme.setModel(new SpinnerNumberModel(theOptions.PME,0,99,1));
+		field_ac.setModel(new SpinnerNumberModel(theOptions.AC,0,99,1));
 
 		/*field_s.setModel(new SpinnerNumberModel(theOptions.S,0,99,1));
     field_p.setModel(new SpinnerNumberModel(theOptions.P,0,99,1));
@@ -266,6 +303,14 @@ public class CompositionDialog extends EscapeDialog implements ActionListener, C
 		theOptions.KDO = (Integer)field_kdo.getValue();
 		theOptions.KDN = (Integer)field_kdn.getValue();
 		theOptions.MUR = (Integer)field_mur.getValue();
+		theOptions.S = (Integer)field_s.getValue();
+		theOptions.P = (Integer)field_p.getValue();
+		theOptions.PME = (Integer)field_pme.getValue();
+		theOptions.AC = (Integer)field_ac.getValue();
+		// not offered, since a composition cannot be written in them; kept at nought so one left in
+		// the settings by an earlier version is not added unseen
+		theOptions.PYR = 0;
+		theOptions.PC = 0;
 
 		/* theOptions.S = (Integer)field_s.getValue();
     theOptions.P = (Integer)field_p.getValue();
@@ -317,6 +362,10 @@ public class CompositionDialog extends EscapeDialog implements ActionListener, C
 		field_kdo.setModel(new SpinnerNumberModel(0,0,99,1));
 		field_kdn.setModel(new SpinnerNumberModel(0,0,99,1));
 		field_mur.setModel(new SpinnerNumberModel(0,0,99,1));
+		field_s.setModel(new SpinnerNumberModel(0,0,99,1));
+		field_p.setModel(new SpinnerNumberModel(0,0,99,1));
+		field_pme.setModel(new SpinnerNumberModel(0,0,99,1));
+		field_ac.setModel(new SpinnerNumberModel(0,0,99,1));
 	}
 	
 	public String getReturnStatus() {
@@ -828,6 +877,11 @@ public class CompositionDialog extends EscapeDialog implements ActionListener, C
     private JSpinner field_pc;
 	 */
 	private JSpinner field_pen;
+	/** The substituents a composition counts on its own (#220, #412). */
+	private final JSpinner field_s = new JSpinner();
+	private final JSpinner field_p = new JSpinner();
+	private final JSpinner field_pme = new JSpinner();
+	private final JSpinner field_ac = new JSpinner();
 	/*
     private JSpinner field_pyr;
     private JSpinner field_s;
