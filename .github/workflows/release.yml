@@ -59,6 +59,37 @@ jobs:
         run: |
           find artifacts -type f -name "*" | sort
 
+      # The same five installers again under names without the version, so that
+      # https://github.com/glycoinfo/GlycanBuilder2/releases/latest/download/<name> always answers with
+      # the latest release's file. public.glyconavi.org's /dl/glycanbuilder2/ redirects point there, and
+      # so need no change for a release. "latest" skips pre-releases, so the downloads move to a new
+      # version when its release is marked Latest, and not before.
+      #
+      # These names are what other sites link to: never rename them. The versioned files stay, for links
+      # to one version and for the download counts. A missing installer stops the run here rather than
+      # publish a release whose "latest" link answers 404 - as would a run started on a branch rather
+      # than a tag, since the version is read from the tag.
+      - name: Add copies under names without the version
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          mkdir stable
+          for pair in \
+            "GlycanBuilder2-$v.ARM64.dmg:GlycanBuilder2.ARM64.dmg" \
+            "GlycanBuilder2-$v.X64.dmg:GlycanBuilder2.X64.dmg" \
+            "glycanbuilder2_${v}_amd64.deb:glycanbuilder2_amd64.deb" \
+            "glycanbuilder2-$v-1.alma9.x86_64.rpm:glycanbuilder2.alma9.x86_64.rpm" \
+            "glycanbuilder2-$v-1.alma10.x86_64.rpm:glycanbuilder2.alma10.x86_64.rpm"; do
+            versioned="${pair%%:*}"
+            stable="${pair##*:}"
+            found=$(find artifacts -type f -name "$versioned" | head -1)
+            if [ -z "$found" ]; then
+              echo "::error::$versioned is not among the installers, so $stable cannot be attached"
+              exit 1
+            fi
+            cp "$found" "stable/$stable"
+          done
+          ls -l stable
+
       - name: Create Release
         uses: softprops/action-gh-release@v3
         with:
@@ -76,5 +107,6 @@ jobs:
             artifacts/*.deb
             artifacts/*.rpm
             artifacts/*.dmg
+            stable/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
