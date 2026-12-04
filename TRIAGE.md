@@ -130,6 +130,10 @@ GB3 (see the decisions above). **35 on 2026-12-03:** #412 was opened and fixed o
 Done on 2026-12-01: 1.41.0 deployed to Maven and its `.msix` submitted; glycanbuilder2web raised
 to it and released as 1.15.0 and 1.15.1, with !133, !134, !135 and !139; the decisions above.
 
+Done on 2026-12-03 and 2026-12-04: 1.42.0 released (PMe, #411-#414), deployed to Maven and its `.msix`
+submitted; glycanbuilder2web released as 1.16.0. 1.42.1 carries wurcsframework 1.3.4 (#334, #419) and
+the installers under names without the version (#417, #418).
+
 1. **#346** if WURCSFramework's validator can be made faster, or run less; **#175** when
    MolecularFramework and resourcesdb move to jdom2; **#334** with wurcsframework 1.3.4 (2026-12-04).
 2. Nothing else in GB2 is waiting. New reports are placed by "How an issue is placed" below.
