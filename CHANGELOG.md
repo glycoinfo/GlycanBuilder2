@@ -1,4 +1,21 @@
 ## Change log
+### 1.42.1  (20261204)
+One library raised and the workaround it made unneeded taken out, and installers that the homepage can
+link to once. **Patch**: nothing a user does changes, and there is no new API.
+* **Dependencies**
+  * wurcsframework 1.3.3 → 1.3.4. It no longer prints every mass it calculates to standard output, so
+    the temporary swap of `System.out` around `WURCSMassCalculator` in `SUBSTAnalyzer` is gone (#334,
+    #419). The swap covered one caller only: a test run on 1.42.0 still printed 5,531 bare masses, and
+    one on 1.42.1 prints none. 1.3.4 also counts implicit hydrogens differently for Cl, N, P, S, Se and
+    Te; the masses of residues carrying N, S, P and Cl substituents are unchanged. It does not change
+    #346: G19350QA still reads in about 10 s
+* **Release**
+  * Each release also carries its five installers under names without the version -
+    `GlycanBuilder2.ARM64.dmg`, `GlycanBuilder2.X64.dmg`, `glycanbuilder2_amd64.deb`,
+    `glycanbuilder2.alma9.x86_64.rpm`, `glycanbuilder2.alma10.x86_64.rpm` - so
+    `releases/latest/download/<name>` always reaches the Latest release, and the homepage's download
+    links need no change per release (#417, #418)
+
 ### 1.42.0  (20261203)
 Methyl-phosphate (PMe) is carried through GlycoCT and counted in a composition, now that the libraries
 underneath know it: MolecularFramework 1.0.1, glycanformatconverter 2.10.6, ResourcesDB 1.0.1 and
