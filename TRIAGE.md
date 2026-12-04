@@ -116,9 +116,9 @@ GB3 (see the decisions above). **35 on 2026-12-03:** #412 was opened and fixed o
 
 | Issue | Where it stands |
 |---|---|
-| #346 | 1.41.0 reads G19350QA in 11.5 s rather than 18.7 s (#360), still 1.6 times v1.40.0's 7.0 s. What is left is WURCSFramework's validator (`WURCSGraphNormalizer.checkAllRoot`) |
-| #175 | jdom (Dependabot #8). GB2's own path is guarded since 2026-08; the rest is glycoinfo/MolecularFramework#4 and glycoinfo/ResourcesDB#1 |
-| #334 | waits on glycoinfo/wurcsframework!15 |
+| #346 | 1.41.0 reads G19350QA in 11.5 s rather than 18.7 s (#360), still 1.6 times v1.40.0's 7.0 s. What is left is WURCSFramework's validator (`WURCSGraphNormalizer.checkAllRoot`). Unchanged by wurcsframework 1.3.4 (2026-12-04: 10.8 s on 1.3.3, 10.1 s on 1.3.4, same mass 13308.9533) |
+| #175 | jdom (Dependabot #8). GB2's own path is guarded since 2026-08; the rest is glycoinfo/MolecularFramework#4 and glycoinfo/ResourcesDB#1. MolecularFramework 1.0.1 and ResourcesDB 1.0.1 (2026-12-03) are still on `org.jdom` |
+| #334 | unblocked 2026-12-04: wurcsframework!15 was closed, and the same fix released in wurcsframework 1.3.4 (2026-12-03). The swap comes out with the bump to 1.3.4 |
 
 **For the record (1).** #226, GlycoWorkbench's fork.
 
@@ -131,7 +131,7 @@ Done on 2026-12-01: 1.41.0 deployed to Maven and its `.msix` submitted; glycanbu
 to it and released as 1.15.0 and 1.15.1, with !133, !134, !135 and !139; the decisions above.
 
 1. **#346** if WURCSFramework's validator can be made faster, or run less; **#175** when
-   MolecularFramework and resourcesdb move to jdom2; **#334** when wurcsframework!15 is released.
+   MolecularFramework and resourcesdb move to jdom2; **#334** with wurcsframework 1.3.4 (2026-12-04).
 2. Nothing else in GB2 is waiting. New reports are placed by "How an issue is placed" below.
 
 ---
