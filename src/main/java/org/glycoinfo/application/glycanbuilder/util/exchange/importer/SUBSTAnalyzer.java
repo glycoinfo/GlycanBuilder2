@@ -386,19 +386,9 @@ public class SUBSTAnalyzer {
 		try {
 			if(_residue.getType().getMolecule() == null) return _reported;
 
-			// WURCSMassCalculator.calcMassWURCS has a debug System.out.println that prints each
-			// mass to stdout. Suppress it here until that is removed upstream.
-			// See: WURCSFramework/src/main/java/org/glycoinfo/WURCSFramework/util/array/mass/WURCSMassCalculator.java:92
-			java.io.PrintStream savedOut = System.out;
-			System.setOut(new java.io.PrintStream(java.io.OutputStream.nullOutputStream()));
-			double described;
-			try {
-				described = org.glycoinfo.WURCSFramework.util.array.mass.WURCSMassCalculator.calcMassWURCS(
-						new org.glycoinfo.WURCSFramework.util.WURCSFactory(
-								"WURCS=2.0/1,1,0/[" + _gres.getMS().getString() + "]/1/").getArray()).doubleValue();
-			} finally {
-				System.setOut(savedOut);
-			}
+			double described = org.glycoinfo.WURCSFramework.util.array.mass.WURCSMassCalculator.calcMassWURCS(
+					new org.glycoinfo.WURCSFramework.util.WURCSFactory(
+							"WURCS=2.0/1,1,0/[" + _gres.getMS().getString() + "]/1/").getArray()).doubleValue();
 
 			Residue root = ResidueDictionary.createReducingEnd("freeEnd");
 			root.addChild(_residue.cloneSubtree());
